@@ -16,6 +16,20 @@ function findMin(arr) {
     return min;
 }
 
+function findMax(arr){
+    if (arr.length === 0) {
+        return undefined;
+    }
+    let max = arr[0];
+
+    for(let i = 1; i < arr.length; i++){
+        if(arr[i] > max){
+            max = arr[i];
+        }
+    }
+    return max;
+}
+
 // Generate an array of random integers
 function randomGenerateArrayElements(size = 10, min = -100, max = 100) {
     const arr = [];
@@ -39,9 +53,11 @@ if (require.main === module) {
 
     console.log("Generated Array:", arr);
     console.log("Minimum Value:", findMin(arr));
+    console.log("Maximum Value:", findMax(arr));
 }
 
 module.exports = {
     findMin,
+    findMax,
     randomGenerateArrayElements,
 };
